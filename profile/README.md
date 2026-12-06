@@ -29,6 +29,8 @@ flowchart LR
 | [**portal**](https://github.com/idPlatformKit/portal) | Developer portal: software catalog, GitHub authentication, org and team sync, and the Software Templates. Runs in the cluster | Backstage |
 | [**instances-template**](https://github.com/idPlatformKit/instances-template) | The starting point of each installation's instances repository: the claims (`Tenant`, `PostgresDatabase`) that should exist on the platform, validated in CI and synced by Argo CD | YAML, Crossplane CLI |
 | [**instances**](https://github.com/idPlatformKit/instances) | The project's own demo installation | YAML |
+| [**app-template-go**](https://github.com/idPlatformKit/app-template-go) | The starting point of a Go REST API on the platform: its `app.yaml`, and a CI that builds the image once, deploys it to staging and promotes the same digest to prod | Go, GitHub Actions |
+| [**idpk**](https://github.com/idPlatformKit/idpk) | The CLI. `idpk dev` runs an app locally from its `app.yaml`, with the same environment variables as in the cluster | Go |
 
 ## Where it stands
 
@@ -45,7 +47,11 @@ flowchart LR
 - ✅ Single sign-on with Dex: the org's GitHub teams are groups for kubectl, Argo CD and OpenBao, so a team gets access to its own tenants and secrets, and `platform-admins` to everything
 - ✅ Dedicated identities: read-only, expiring access for agents and CI (GitHub Actions OIDC, no stored kubeconfig), and an audited, one-hour break-glass instead of shared admin credentials
 - ✅ The portal made our own: the IdPlatformKit theme and logo, and an admin page where platform admins see the tools behind the platform and the health of every Argo CD Application
-- 🔜 Kyverno guardrails, a "new app" golden path, per-tenant observability
+- ✅ Tenant guardrails: Pod Security Admission and Kyverno policies (resources required, owner labels)
+- ✅ Staging and prod per tenant: prod is read-only for the team, runs Pod Security restricted, and only takes images by digest, with at least 2 replicas
+- ✅ An `App` platform API: an app's `app.yaml` (its components, scheduled tasks, migration and Postgres database) is composed into everything it needs, and its data is protected from accidental deletion
+- ✅ A "new app" golden path: the portal creates the app's repository, its CI deploys it to staging and promotes the same image to prod, and `idpk dev` runs it locally
+- 🔜 Per-tenant observability, more app services (cache, queues, object storage), a cloud target
 
 Detailed roadmap in the [Orchestrator issues](https://github.com/idPlatformKit/Orchestrator/issues?q=label%3Aroadmap).
 
