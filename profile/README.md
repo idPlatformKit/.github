@@ -4,7 +4,7 @@
 
 IdPlatformKit shows, end to end, how a platform team can give developers self-service access to secured infrastructure: a team asks for what it needs from a developer portal, and gets an isolated, policy-compliant environment a few minutes later, without opening a ticket.
 
-Everything is designed to be read, run and reused: each design choice is documented, and the whole stack starts locally on [kind](https://kind.sigs.k8s.io/) with no cloud account.
+Everything is designed to be read, run and reused: each design choice is documented, and the whole stack starts locally on [kind](https://kind.sigs.k8s.io/) with no cloud account. The same platform also runs on GKE, created and destroyed on demand, for about €0.18 an hour.
 
 **Website: [idplatformkit.github.io](https://idplatformkit.github.io)**, with the architecture, the design decisions, how to run it, and recorded demos.
 
@@ -51,7 +51,8 @@ flowchart LR
 - ✅ Staging and prod per tenant: prod is read-only for the team, runs Pod Security restricted, and only takes images by digest, with at least 2 replicas
 - ✅ An `App` platform API: an app's `app.yaml` (its components, scheduled tasks, migration and Postgres database) is composed into everything it needs, and its data is protected from accidental deletion
 - ✅ A "new app" golden path: the portal creates the app's repository, its CI deploys it to staging and promotes the same image to prod, and `idpk dev` runs it locally
-- 🔜 Per-tenant observability, more app services (cache, queues, object storage), a cloud target
+- ✅ The same platform on GKE, on demand: OpenTofu creates the cluster, Cloud SQL and the entry point, Argo CD installs the platform; OpenBao unsealed by Cloud KMS, Let's Encrypt, workload identity, about €0.18 an hour, measured ([cloud/gcp](https://github.com/idPlatformKit/Orchestrator/tree/main/cloud/gcp))
+- 🔜 Per-tenant observability, more app services (cache, queues, object storage)
 
 Detailed roadmap in the [Orchestrator issues](https://github.com/idPlatformKit/Orchestrator/issues?q=label%3Aroadmap).
 
